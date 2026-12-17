@@ -1,5 +1,15 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
+import {
+  CHECKOUT_URL,
+  CONTACT_EMAIL,
+  GUIDE_PAGE_COUNT,
+  GUIDE_PRICE,
+  GUIDE_TITLE,
+  PHASES,
+  PHASE_COUNT_WORD,
+} from "../lib/site";
 
 export default function SIBOLandingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -8,50 +18,45 @@ export default function SIBOLandingPage() {
     { icon: "😮‍💨", title: "The Bloat That Never Quits", text: "You look 6 months pregnant by 3pm. Every meal is a gamble, and you've started avoiding going out because of it." },
     { icon: "🧠", title: "Brain Fog & Crushing Fatigue", text: "You can't think straight. You're exhausted before the day begins. Your gut and your mind feel hijacked." },
     { icon: "🚫", title: "Growing Food Intolerances", text: "The list of foods you can't eat keeps growing. You're restricting more, suffering more, enjoying less." },
-    { icon: "📋", title: '"Everything Looks Normal"', text: "Doctors say your labs are fine. But you're not fine. You need someone to actually look deeper." },
-    { icon: "🔁", title: "The Relapse Cycle", text: "You've tried antibiotics, probiotics, diets. Things improve briefly, then it all comes crashing back." },
+    { icon: "📋", title: '"Everything Looks Normal"', text: "Doctors say your labs are fine. But you're not fine. It's okay to keep asking questions and seeking clarity." },
+    { icon: "🔁", title: "The Symptom Cycle", text: "You've tried antibiotics, probiotics, diets. Things improve briefly, then it all comes crashing back." },
     { icon: "😰", title: "Anxiety About Every Meal", text: "Food used to be joy. Now it's fear. You plan your whole day around what your gut might do next." },
   ];
 
   const modules = [
-    { num: "01", title: "Understanding Your SIBO — Finally", desc: "Hydrogen, methane, or hydrogen sulfide? Learn exactly which type you have, why it matters, and how your specific gas pattern shapes your symptoms and your treatment path.", tags: ["Diagnosis", "Gas Patterns", "Root Causes"] },
-    { num: "02", title: "The 9 Root Causes Keeping You Stuck", desc: "MMC dysfunction, low stomach acid, poor bile flow, immune weakness, chronic stress, nutrient deficiencies, coexisting conditions (hypothyroidism, insulin resistance, celiac, SIFO) — you'll understand exactly why SIBO came back, and how to close every door it uses to re-enter.", tags: ["Motility", "Bile Flow", "Immunity", "Hormones"] },
-    { num: "03", title: "Phase 1: Foundation Building (Weeks 1–6)", desc: "Before you kill bacteria, you prepare your body. The exact diet, lifestyle shifts, supplement stack, and biofilm protocol to set your system up for fast, lasting recovery — with minimal die-off.", tags: ["Diet Protocol", "Gut Lining", "Biofilm Disruption", "MMC Restoration"] },
-    { num: "04", title: "Phase 2: Antimicrobials — Pattern-Matched to You", desc: "Not one-size-fits-all. Get a tiered antimicrobial strategy calibrated to your gas type — from lightest herbal options to targeted clinical-grade combinations. Exact dosages, timing, and sequencing included.", tags: ["Berberine", "Allicin", "Neem", "Black Seed Oil", "Full Dosing Tables"] },
-    { num: "05", title: "Phase 3: Rebuild, Reintroduce & Restabilize", desc: "Killing bacteria is half the battle. Learn how to systematically reintroduce foods, rebuild a resilient microbiome, restore carbohydrate tolerance, and prevent relapse — for good.", tags: ["Probiotics", "Fiber Reintroduction", "Relapse Prevention"] },
-    { num: "06", title: "Phase 4: Prevention and Thriving", desc: "Maintain Motility Post-Treatment. If progress stalls or symptoms return, revisit the fundamentals rather than adding new supplements. Includes post-treatment prokinetics, TUDCA for bile flow, and exactly how to maintain motility and gut clearance.", tags: ["Motility", "Prokinetics", "TUDCA", "Maintenance"] },
-    { num: "07", title: "Complete Supplement Dosing & Timing Tables", desc: "Every supplement, every dose, every timing window laid out in clean reference tables. No guessing. No cross-referencing 40 different sources. Everything you need in one printable reference.", tags: ["Quick Reference", "Printable"] },
+    { num: "01", title: "Understanding SIBO & Gas Patterns", desc: "Hydrogen, methane, or hydrogen sulfide? An overview of how gas patterns are described, why they matter, and questions you can bring to a healthcare provider about your symptoms and testing options.", tags: ["Gas Patterns", "Testing Concepts", "Root Causes"] },
+    { num: "02", title: "9 Root-Cause Concepts to Explore", desc: "An overview of factors often discussed in gut health literature — MMC function, stomach acid, bile flow, immune health, stress, nutrient status, and coexisting conditions such as hypothyroidism, insulin resistance, celiac disease, and SIFO — with questions to discuss with your provider.", tags: ["Motility", "Bile Flow", "Immunity", "Hormones"] },
+    { num: "03", title: `Phase 1: ${PHASES[0].title} (${PHASES[0].duration})`, desc: "An educational overview of foundational concepts — nutrition, low-FODMAP anti-inflammatory ideas, stomach acid and bile-flow background notes, meal-spacing habits for Migrating Motor Complex (MMC) reading, biofilm preparation concepts, and nutrient-status topics — framed as topics to review with a healthcare provider.", tags: ["Nutrition Concepts", "Meal Spacing", "Biofilm Concepts", "Nutrient Status"] },
+    { num: "04", title: `Phase 2: ${PHASES[1].title} — Pattern-Matched Concepts`, desc: "An educational overview of pattern-specific herbal approaches discussed in SIBO literature (hydrogen, methane, hydrogen sulfide, and mixed) — including biofilm, binder, symptom-change note, and motility-tracking concepts to review with a healthcare provider.", tags: ["Herbal Concepts", "Biofilm & Binders", "Symptom Notes", "Motility Tracking"] },
+    { num: "05", title: `Phase 3: ${PHASES[2].title}`, desc: "Overlaps the final 1–2 weeks of Phase 2 and continues for 4 weeks — covering probiotic concepts, staged fiber reintroduction, resistant starch progression (RS1 → RS3 → RS2), long-term routine planning, and progress tracking.", tags: ["Probiotics", "Fiber Reintroduction", "Resistant Starch", "Progress Tracking"] },
+    { num: "06", title: `Phase 4: ${PHASES[3].title}`, desc: "Long-term routine and motility concepts to revisit if progress stalls — including prokinetic background notes, bile-flow context, meal spacing, overnight fasting, and vagal-tone breathing habits to discuss with a clinician.", tags: ["Prokinetics", "Bile Flow", "Meal Spacing", "Vagal Tone"] },
+    { num: "07", title: "Supplement Dosing & Timing Reference Tables", desc: "Reference tables covering supplement timing and dosing concepts discussed in the guide — organized in one printable place to review with your healthcare provider. No guessing and no cross-referencing dozens of sources.", tags: ["Quick Reference", "Printable"] },
   ];
 
-  const phases = [
-    { num: "01", title: "Foundation", duration: "Weeks 1–6", desc: "Prepare your body before the kill. Build your gut lining, optimize digestion, disrupt biofilms, and support your immune system so treatment lands hard — with minimal die-off.", bullets: ["Low-FODMAP anti-inflammatory diet", "Stomach acid + bile flow restoration", "MMC retraining through meal timing", "Biofilm disruption protocol", "Critical nutrient correction"] },
-    { num: "02", title: "Antimicrobials", duration: "~8 Weeks", desc: "Deploy the right antimicrobials for your specific pattern. Tiered from gentle to aggressive, matched to whether you're hydrogen, methane, hydrogen sulfide, or mixed.", bullets: ["Pattern-specific herbal antimicrobials", "Full dosing + timing tables", "Die-off management protocol", "Binder and binding strategy", "Motility support throughout"] },
-    { num: "03", title: "Rebuild", duration: "4+ Weeks", desc: "The phase most protocols forget. Systematically reintroduce foods, seed the microbiome, rebuild carbohydrate tolerance, and lock in the habits that prevent relapse.", bullets: ["Probiotic restoration strategy", "Staged fiber reintroduction", "Resistant starch progression", "Long-term relapse prevention", "Progress tracking system"] },
-    { num: "04", title: "Prevention & Thriving", duration: "Ongoing", desc: "Maintain Motility Post-Treatment. If progress stalls or symptoms return, revisit the fundamentals rather than adding new supplements. Consistency with the basics is key.", bullets: ["Prokinetic after antimicrobial therapy", "Stay consistent with the basics", "TUDCA with meals containing fat", "Support for bile flow and fat digestion", "Long-term motility and gut clearance"] },
-  ];
-
-  const testimonials = [
-    { text: "I had seen 4 doctors and 2 gastroenterologists. I was down to eating 6 foods. After following this protocol, within 3 months I was eating a full diet again. The biofilm and phase sequencing was the thing I'd been missing all along.", avatar: "👩", name: "Sarah M.", detail: "Methane SIBO, 4 years suffering" },
-    { text: "The section on the Migrating Motor Complex was the moment everything clicked. I'd been snacking constantly thinking it would help my energy. It was actually making my SIBO worse. Completely changed my approach.", avatar: "👨", name: "James K.", detail: "Hydrogen-dominant SIBO" },
-    { text: "I was skeptical of another e-book. But this is genuinely different — it's clinical, specific, and it treats you like an intelligent adult. The dosing tables alone are worth the price. I've used this as my reference guide for 6 months.", avatar: "👩", name: "Rachel T.", detail: "Mixed SIBO + SIFO" },
+  const highlights = [
+    { icon: "📐", title: "Clear, Structured Layout", text: "Seven modules organized in a logical sequence — from gas pattern basics through four phases, meal timing, food reintroduction concepts, and long-term maintenance." },
+    { icon: "📖", title: "Plain-Language Explanations", text: "Topics such as the migrating motor complex, bile flow, and biofilms are explained in accessible language with a focus on understanding." },
+    { icon: "🗒️", title: "Printable Reference & Tracking", text: "Symptom-tracking pages, meal-timing notes, and reference tables you can print or bring to a healthcare appointment." },
+    { icon: "💬", title: "Provider Discussion Prompts", text: "Each section frames concepts with questions to discuss with a qualified healthcare provider — so you can ask more informed questions." },
   ];
 
   const included = [
-    "The Complete SIBO Healing Protocol (71 pages)",
-    "Phase 1, 2, 3 & 4 step-by-step roadmap with week-by-week guidance",
-    "Pattern-specific antimicrobial protocols (hydrogen, methane, mixed)",
-    "Complete supplement dosing & timing reference tables",
-    "Biofilm disruption protocol + die-off management guide",
-    "SIBO-specific food lists, meal timing rules & reintroduction schedule",
+    `The ${GUIDE_TITLE} — ${GUIDE_PAGE_COUNT}-page educational PDF`,
+    `Phase ${PHASES.map(p => Number(p.num)).join(", ").replace(/, (\d+)$/, " & $1")} educational roadmap (${PHASE_COUNT_WORD.toLowerCase()} phases) with week-by-week concepts`,
+    "Pattern-specific antimicrobial concepts (hydrogen, methane, hydrogen sulfide, mixed)",
+    "Supplement timing & dosing reference tables to review with your provider",
+    "Biofilm and die-off concepts explained in plain language",
+    "Meal timing concepts, SIBO food lists & food reintroduction concepts",
     "Printable daily tracking system for symptoms + progress",
   ];
 
   const faqs = [
-    { q: "Is this suitable if I haven't had an official SIBO diagnosis?", a: "Yes. The protocol explains how to interpret your symptoms and identify your gas pattern even without a breath test. SIBO breath tests have significant limitations, and this guide teaches you how to use your symptoms and available lab markers to move forward confidently." },
-    { q: "Can I use this alongside my doctor's treatment?", a: "Absolutely. This protocol is designed to complement medical care, not replace it. The dietary, lifestyle, and foundational interventions in Phase 1 work alongside antibiotics or prescription treatments. The supplement recommendations are clearly explained so you can discuss them with your provider." },
-    { q: "I've tried everything and keep relapsing. Will this be different?", a: "Relapse happens when root causes aren't addressed. Most treatments skip biofilm disruption, MMC restoration, bile support, and immune system optimization — all covered in depth here. This protocol is specifically designed for people who've tried antibiotics or other protocols and found themselves back at square one." },
-    { q: "What format is it in? How do I access it?", a: "It's a PDF download — instant access after purchase. Works on any device: phone, tablet, laptop, or desktop. You can read it digitally or print it out. You own it forever with no expiry." },
-    { q: "What if it doesn't work for me?", a: "You're covered by a 30-day money-back guarantee. If you apply the protocol and don't feel it's delivering value, simply email for a full refund. No questions, no hoops." },
+    { q: "Is this medical advice?", a: "No. This is an educational reference covering SIBO gas patterns, root-cause concepts, meal timing, food reintroduction concepts, and symptom tracking. It is not a diagnosis, treatment plan, or substitute for care from a qualified healthcare provider." },
+    { q: "Is this suitable if I haven't had an official SIBO diagnosis?", a: "The guide explains how gas patterns and symptoms are commonly described in SIBO literature, but it does not diagnose anything. It can help you prepare informed questions for a healthcare provider, who can help determine whether testing or treatment is appropriate for you." },
+    { q: "Can I use this alongside my doctor's care?", a: "Yes. The guide is designed as a discussion companion, not a replacement for medical care. It outlines dietary, lifestyle, and foundational concepts so you can review them with your provider and decide together what fits your situation." },
+    { q: "Does the guide cover relapse?", a: "It includes an overview of root-cause concepts and maintenance habits often discussed in gut health literature — such as motility, meal timing, and bile flow — framed as topics to explore with your healthcare provider if symptoms return." },
+    { q: "What format is it in? How do I access it?", a: `It's a ${GUIDE_PAGE_COUNT}-page PDF download with instant access after purchase. Works on any device: phone, tablet, laptop, or desktop. You can read it digitally or print it out. You keep access with no expiry or subscription.` },
+    { q: "What is the refund policy?", a: `You have 30 days from purchase to request a full refund. Simply email ${CONTACT_EMAIL} with your order details — no complicated forms. See the Refund Policy for full details.` },
   ];
 
   const sage = "#4D7A52";
@@ -59,7 +64,6 @@ export default function SIBOLandingPage() {
   const sageMid = "#7A9E7E";
   const sageLight = "#B8D4BB";
   const sageMuted = "#E8F0E9";
-  const gold = "#C9A940";
   const charcoal = "#2A2A2A";
   const cream = "#F7F3EE";
   const warmWhite = "#FDFAF6";
@@ -90,13 +94,11 @@ export default function SIBOLandingPage() {
       <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 sm:px-8 lg:px-10 py-3 sm:py-4"
         style={{ background: "rgba(253,250,246,0.93)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(122,158,126,0.2)" }}>
         <div className="flex items-center gap-6">
-          {/* <a href="/" className="pf font-bold uppercase tracking-widest no-underline" style={{ fontSize: "clamp(10px,1.5vw,13px)", color: charcoal, opacity: 0.6 }}>Back to Home</a> */}
-          <div className="pf font-bold uppercase tracking-widest hidden sm:block" style={{ fontSize: "clamp(11px,2vw,15px)", color: sage }}>SIBO Healing Protocol</div>
+          <div className="pf font-bold uppercase tracking-widest hidden sm:block" style={{ fontSize: "clamp(11px,2vw,15px)", color: sage }}>{GUIDE_TITLE}</div>
         </div>
         <div className="flex items-center gap-4">
-          {/* <a href="/candida" className="pf font-bold uppercase tracking-widest no-underline hidden md:block" style={{ fontSize: "clamp(10px,1.5vw,12px)", color: "#8B4F12", opacity: 0.7 }}>Candida Protocol</a> */}
-          <a href="https://saedgurey.gumroad.com/l/jcopw" style={{ background: sage, fontSize: "clamp(10px,1.5vw,13px)", padding: "8px clamp(12px,3vw,22px)", color: "white", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", borderRadius: 2, textDecoration: "none", transition: "background .2s" }}
-            onMouseEnter={e => (e.target as HTMLAnchorElement).style.background = sageMid} onMouseLeave={e => (e.target as HTMLAnchorElement).style.background = sage}>Get the Protocol →</a>
+          <a href={CHECKOUT_URL} style={{ background: sage, fontSize: "clamp(10px,1.5vw,13px)", padding: "8px clamp(12px,3vw,22px)", color: "white", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", borderRadius: 2, textDecoration: "none", transition: "background .2s" }}
+            onMouseEnter={e => (e.target as HTMLAnchorElement).style.background = sageMid} onMouseLeave={e => (e.target as HTMLAnchorElement).style.background = sage}>Get the Guide →</a>
         </div>
       </nav>
 
@@ -108,23 +110,22 @@ export default function SIBOLandingPage() {
           {/* Left content */}
           <div>
             <div className="f1 flex items-center gap-3 mb-5" style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: sage }}>
-              <span style={{ width: 28, height: 1, background: sage, display: "inline-block", flexShrink: 0 }} />The Complete Healing Protocol
+              <span style={{ width: 28, height: 1, background: sage, display: "inline-block", flexShrink: 0 }} />The {GUIDE_PAGE_COUNT}-Page Educational Guide
             </div>
             <h1 className="pf font-black leading-[1.08] f2 text-center lg:text-left" style={{ fontSize: "clamp(32px,6vw,64px)", color: charcoal, marginBottom: 20 }}>
-              Stop Surviving.<br /><em style={{ color: sage }}>Start Healing</em><br />Your Gut.
+              Understand Your Gut.<br /><em style={{ color: sage }}>Learn the Patterns.</em><br />Ask Better Questions.
             </h1>
             <p className="f3 text-center lg:text-left mx-auto lg:mx-0" style={{ fontSize: "clamp(14px,2vw,17px)", lineHeight: 1.75, color: "#444", maxWidth: 480, marginBottom: 28 }}>
-              The 71-page, physician-informed protocol that thousands of SIBO sufferers have used to eliminate bloating, restore energy, and finally understand <em>why</em> their gut keeps failing them.
+              A {GUIDE_PAGE_COUNT}-page educational PDF covering SIBO gas patterns, root-cause concepts, meal timing, food reintroduction concepts, and symptom tracking — written to help you prepare informed questions to discuss with a healthcare provider.
             </p>
             <div className="f4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 flex-wrap">
-              <a href="https://saedgurey.gumroad.com/l/jcopw" className="bp w-full sm:w-auto text-center text-white font-semibold tracking-widest uppercase rounded-[2px] no-underline transition-all duration-200"
-                style={{ background: sage, border: `2px solid ${sage}`, fontSize: "clamp(11px,1.8vw,14px)", padding: "13px clamp(20px,4vw,36px)" }}>Get Instant Access →</a>
+              <a href={CHECKOUT_URL} className="bp w-full sm:w-auto text-center text-white font-semibold tracking-widest uppercase rounded-[2px] no-underline transition-all duration-200"
+                style={{ background: sage, border: `2px solid ${sage}`, fontSize: "clamp(11px,1.8vw,14px)", padding: "13px clamp(20px,4vw,36px)" }}>Get the PDF — {GUIDE_PRICE} →</a>
               <span className="cursor-pointer font-medium" style={{ color: "#444", textDecoration: "underline", textUnderlineOffset: 4, fontSize: "clamp(12px,1.8vw,14px)" }}
                 onClick={() => document.querySelector("#inside-s")?.scrollIntoView({ behavior: "smooth" })}>See what&apos;s inside</span>
             </div>
             <div className="f5 flex items-center justify-center lg:justify-start gap-4 mt-8">
-              <div style={{ color: gold, fontSize: 14, letterSpacing: 2 }}>★★★★★</div>
-              <p style={{ fontSize: 13, color: "#444", lineHeight: 1.4 }}><strong style={{ color: charcoal }}>Trusted by thousands</strong> who were told<br />&ldquo;your tests are normal&rdquo; — but felt anything but.</p>
+              <p style={{ fontSize: 13, color: "#444", lineHeight: 1.4 }}><strong style={{ color: charcoal }}>Instant PDF download</strong> · {GUIDE_PAGE_COUNT} pages · {GUIDE_PRICE} one-time payment</p>
             </div>
           </div>
 
@@ -135,13 +136,13 @@ export default function SIBOLandingPage() {
               <div className="relative overflow-hidden flex flex-col justify-between" style={{ width: "100%", aspectRatio: "6/8", background: `linear-gradient(145deg,${sage} 0%,${sageDark} 100%)`, borderRadius: "4px 12px 12px 4px", padding: "clamp(22px,5vw,36px) clamp(18px,4vw,30px)", boxShadow: `-8px 0 0 rgba(0,0,0,0.15),-10px 4px 20px rgba(0,0,0,0.25),6px 10px 40px rgba(0,0,0,0.3)` }}>
                 <div className="absolute inset-0 pointer-events-none" style={{ background: "repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(255,255,255,0.02) 60px,rgba(255,255,255,0.02) 61px)" }} />
                 <div className="absolute pointer-events-none" style={{ top: 0, left: 8, bottom: 0, width: 1, background: "rgba(255,255,255,0.08)" }} />
-                <div style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)", color: "rgba(255,255,255,0.9)", padding: "4px 10px", borderRadius: 2, fontSize: "clamp(7px,1.2vw,9px)", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", alignSelf: "flex-start" }}>Complete Protocol</div>
+                <div style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)", color: "rgba(255,255,255,0.9)", padding: "4px 10px", borderRadius: 2, fontSize: "clamp(7px,1.2vw,9px)", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", alignSelf: "flex-start" }}>{GUIDE_PAGE_COUNT}-Page Guide</div>
                 <div className="text-center">
                   <div style={{ color: "rgba(255,255,255,0.6)", fontSize: "clamp(7px,1.2vw,9px)", fontWeight: 600, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: 8 }}>The Complete</div>
-                  <div className="pf font-black text-white leading-[1.2]" style={{ fontSize: "clamp(15px,3.5vw,22px)" }}>SIBO<br /><em style={{ color: sageLight }}>Healing</em><br />Protocol</div>
+                  <div className="pf font-black text-white leading-[1.2]" style={{ fontSize: "clamp(15px,3.5vw,22px)" }}>SIBO<br /><em style={{ color: sageLight }}>Protocol</em><br />Guide</div>
                   <div style={{ fontSize: "clamp(26px,5vw,40px)", marginTop: 10, opacity: 0.2 }}>🌿</div>
                 </div>
-                <div style={{ color: "rgba(255,255,255,0.5)", fontSize: "clamp(7px,1.2vw,9px)", fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", textAlign: "center" }}>Your Roadmap to Digestive Freedom</div>
+                <div style={{ color: "rgba(255,255,255,0.5)", fontSize: "clamp(7px,1.2vw,9px)", fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", textAlign: "center" }}>{PHASE_COUNT_WORD}-Phase Educational Reference</div>
               </div>
             </div>
           </div>
@@ -163,7 +164,7 @@ export default function SIBOLandingPage() {
           ))}
         </div>
         <p className="pf italic mx-auto" style={{ fontSize: "clamp(17px,3vw,28px)", color: sageLight, maxWidth: 560, lineHeight: 1.5 }}>
-          &ldquo;It&apos;s not in your head. It&apos;s in your small intestine — and there&apos;s a precise way out.&rdquo;
+          &ldquo;It&apos;s not in your head. If something feels off, write it down — and bring your questions to a healthcare provider.&rdquo;
         </p>
       </section>
 
@@ -172,9 +173,9 @@ export default function SIBOLandingPage() {
         <div className="flex items-center gap-3 mb-4" style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: sage }}>
           What you&apos;ll get <span style={{ flex: 1, maxWidth: 48, height: 1, background: sage, display: "inline-block" }} />
         </div>
-        <h2 className="pf font-black leading-[1.1] mb-3" style={{ fontSize: "clamp(22px,4vw,52px)", color: charcoal, maxWidth: 580 }}>Everything You Need to Heal — In One Place</h2>
+        <h2 className="pf font-black leading-[1.1] mb-3" style={{ fontSize: "clamp(22px,4vw,52px)", color: charcoal, maxWidth: 580 }}>What&apos;s Inside the {GUIDE_PAGE_COUNT}-Page Guide</h2>
         <p className="mb-10" style={{ fontSize: "clamp(13px,1.8vw,17px)", lineHeight: 1.7, color: "#444", maxWidth: 560 }}>
-          Not a generic gut guide. A clinical-grade, step-by-step protocol built from the ground up for people with real SIBO — covering every type, every root cause, and every phase of recovery.
+          A structured educational reference covering gas patterns, root-cause concepts, meal timing, food reintroduction concepts, and symptom tracking — designed to help you have more informed conversations with your healthcare provider.
         </p>
         <div className="flex flex-col">
           {modules.map((m, i) => (
@@ -197,12 +198,12 @@ export default function SIBOLandingPage() {
         <div className="flex items-center gap-3 mb-4" style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(255,255,255,0.5)" }}>
           <span style={{ width: 48, height: 1, background: "rgba(255,255,255,0.4)", display: "inline-block", flexShrink: 0 }} />The Roadmap
         </div>
-        <h2 className="pf font-black leading-[1.1] mb-3" style={{ fontSize: "clamp(22px,4vw,52px)" }}>A Four-Phase System That Actually Works</h2>
+        <h2 className="pf font-black leading-[1.1] mb-3" style={{ fontSize: "clamp(22px,4vw,52px)" }}>A {PHASE_COUNT_WORD}-Phase Educational Framework</h2>
         <p className="mb-10" style={{ fontSize: "clamp(13px,1.8vw,17px)", color: "rgba(255,255,255,0.7)", maxWidth: 540, lineHeight: 1.7 }}>
-          Most SIBO treatments fail because they skip preparation and ignore relapse prevention. This protocol does it differently.
+          The guide organizes its educational content into {PHASE_COUNT_WORD.toLowerCase()} phases — from foundational concepts and pattern-matched antimicrobial concepts to food reintroduction and long-term prevention and thriving habits.
         </p>
         <div className="grid gap-[2px]" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))" }}>
-          {phases.map(ph => (
+          {PHASES.map(ph => (
             <div key={ph.num} className="p-7 sm:p-9" style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)" }}>
               <div className="pf font-black leading-none mb-2" style={{ fontSize: "clamp(34px,6vw,56px)", color: "rgba(255,255,255,0.12)" }}>{ph.num}</div>
               <div className="pf font-bold mb-1" style={{ fontSize: "clamp(16px,2.5vw,22px)" }}>{ph.title}</div>
@@ -216,23 +217,17 @@ export default function SIBOLandingPage() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
+      {/* HIGHLIGHTS */}
       <section className="py-14 sm:py-20 lg:py-24 px-5 sm:px-8 lg:px-20" style={{ background: warmWhite }}>
-        <h2 className="pf font-black leading-[1.15] mb-10" style={{ fontSize: "clamp(20px,3.5vw,44px)", color: charcoal, maxWidth: 480 }}>
-          From <em style={{ fontStyle: "italic", color: sage }}>&ldquo;Nothing Works&rdquo;</em> to Eating Freely Again
+        <h2 className="pf font-black leading-[1.15] mb-10" style={{ fontSize: "clamp(20px,3.5vw,44px)", color: charcoal, maxWidth: 520 }}>
+          Designed to Be <em style={{ fontStyle: "italic", color: sage }}>Clear, Organized &amp; Easy to Reference</em>
         </h2>
-        <div className="grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))" }}>
-          {testimonials.map((t, i) => (
-            <div key={i} className="relative p-6 sm:p-9" style={{ background: cream, border: "1px solid rgba(122,158,126,0.2)" }}>
-              <div className="pf absolute" style={{ top: 14, left: 22, fontSize: 68, lineHeight: 1, color: sageLight, opacity: 0.5 }}>&ldquo;</div>
-              <p className="italic mb-5" style={{ fontSize: "clamp(12px,1.8vw,15px)", lineHeight: 1.75, color: "#444", paddingTop: 24 }}>{t.text}</p>
-              <div className="flex items-center gap-3">
-                <div style={{ width: 40, height: 40, minWidth: 40, background: sageMuted, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17 }}>{t.avatar}</div>
-                <div>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: charcoal, marginBottom: 2 }}>{t.name}</div>
-                  <div style={{ fontSize: 12, color: "#444" }}>{t.detail}</div>
-                </div>
-              </div>
+        <div className="grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))" }}>
+          {highlights.map((h, i) => (
+            <div key={i} className="relative p-6 sm:p-8" style={{ background: cream, border: "1px solid rgba(122,158,126,0.2)" }}>
+              <span className="block mb-3" style={{ fontSize: "clamp(22px,4vw,28px)" }}>{h.icon}</span>
+              <h3 className="pf font-bold mb-2" style={{ fontSize: "clamp(15px,2vw,19px)", color: charcoal }}>{h.title}</h3>
+              <p style={{ fontSize: "clamp(12px,1.8vw,14px)", lineHeight: 1.7, color: "#444" }}>{h.text}</p>
             </div>
           ))}
         </div>
@@ -243,14 +238,13 @@ export default function SIBOLandingPage() {
         <div className="flex items-center justify-center gap-3 mb-4" style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: sage }}>
           <span style={{ width: 48, height: 1, background: sage, display: "inline-block" }} />Get Started Today<span style={{ width: 48, height: 1, background: sage, display: "inline-block" }} />
         </div>
-        <h2 className="pf font-black leading-[1.1] mb-3" style={{ fontSize: "clamp(20px,4vw,52px)", color: charcoal }}>One Protocol. No Subscriptions. Yours Forever.</h2>
-        <p className="mx-auto mb-10" style={{ fontSize: "clamp(13px,1.8vw,17px)", color: "#444", maxWidth: 520, lineHeight: 1.7 }}>Instant PDF download. Start reading in the next 2 minutes. Apply what you learn today.</p>
+        <h2 className="pf font-black leading-[1.1] mb-3" style={{ fontSize: "clamp(20px,4vw,52px)", color: charcoal }}>One Guide. One Payment. Yours to Keep.</h2>
+        <p className="mx-auto mb-10" style={{ fontSize: "clamp(13px,1.8vw,17px)", color: "#444", maxWidth: 520, lineHeight: 1.7 }}>Instant PDF download. Start reading right away — and bring your questions to your next healthcare appointment.</p>
         <div className="relative mx-auto text-left w-full" style={{ background: "white", border: `2px solid ${sage}`, maxWidth: 520, padding: "clamp(40px,8vw,56px) clamp(18px,5vw,48px) clamp(28px,5vw,40px)", boxShadow: "0 20px 60px rgba(77,122,82,0.1)" }}>
-          <div style={{ position: "absolute", top: -13, left: "50%", transform: "translateX(-50%)", background: sage, color: "white", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", padding: "5px 14px", fontSize: "clamp(7px,1.4vw,10px)", whiteSpace: "nowrap" }}>Most Comprehensive SIBO Resource Available</div>
+          <div style={{ position: "absolute", top: -13, left: "50%", transform: "translateX(-50%)", background: sage, color: "white", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", padding: "5px 14px", fontSize: "clamp(7px,1.4vw,10px)", whiteSpace: "nowrap" }}>{GUIDE_PAGE_COUNT}-Page Instant PDF Download</div>
           <div className="text-center mb-7">
-            <div style={{ fontSize: 14, color: "#444", textDecoration: "line-through", marginBottom: 4 }}>Regular price $79</div>
-            <div className="pf font-black leading-none" style={{ fontSize: "clamp(48px,12vw,72px)", color: charcoal, marginBottom: 6 }}>$34</div>
-            <div style={{ fontSize: "clamp(10px,1.5vw,12px)", color: "#444" }}>One-time payment · Instant PDF download · Yours forever</div>
+            <div className="pf font-black leading-none" style={{ fontSize: "clamp(48px,12vw,72px)", color: charcoal, marginBottom: 6 }}>{GUIDE_PRICE}</div>
+            <div style={{ fontSize: "clamp(10px,1.5vw,12px)", color: "#444" }}>One-time payment · Instant PDF download ({GUIDE_PAGE_COUNT} pages) · Yours to keep</div>
           </div>
           <div className="flex flex-col gap-3 mb-7">
             {included.map((item, i) => (
@@ -260,9 +254,9 @@ export default function SIBOLandingPage() {
               </div>
             ))}
           </div>
-          <a href="https://saedgurey.gumroad.com/l/jcopw" className="bb block w-full text-center text-white font-bold tracking-widest uppercase no-underline rounded-[2px] transition-colors duration-200 mb-4"
-            style={{ background: sage, padding: "clamp(12px,2.5vw,18px) 12px", fontSize: "clamp(11px,1.8vw,14px)" }}>Yes — I&apos;m Ready to Heal My Gut →</a>
-          <p className="text-center" style={{ fontSize: "clamp(10px,1.5vw,13px)", color: "#444" }}>🔒 &nbsp;30-Day Money-Back Guarantee · Secure Checkout</p>
+          <a href={CHECKOUT_URL} className="bb block w-full text-center text-white font-bold tracking-widest uppercase no-underline rounded-[2px] transition-colors duration-200 mb-4"
+            style={{ background: sage, padding: "clamp(12px,2.5vw,18px) 12px", fontSize: "clamp(11px,1.8vw,14px)" }}>Get the {GUIDE_PAGE_COUNT}-Page Guide — {GUIDE_PRICE} →</a>
+          <p className="text-center" style={{ fontSize: "clamp(10px,1.5vw,13px)", color: "#444" }}>🔒 &nbsp;30-Day Refund Policy · Secure Checkout</p>
         </div>
       </section>
 
@@ -285,26 +279,28 @@ export default function SIBOLandingPage() {
       <section className="py-16 sm:py-24 lg:py-28 px-5 sm:px-8 lg:px-20 text-center relative overflow-hidden" style={{ background: charcoal }}>
         <div className="absolute pointer-events-none" style={{ top: -300, left: "50%", transform: "translateX(-50%)", width: 800, height: 600, background: "radial-gradient(circle,rgba(122,158,126,0.15) 0%,transparent 65%)" }} />
         <h2 className="pf font-black leading-[1.1] text-white mx-auto relative mb-5" style={{ fontSize: "clamp(22px,5vw,64px)", maxWidth: 700 }}>
-          Your Gut Knows How to Heal. <em style={{ color: sageLight }}>Give It the Right Instructions.</em>
+          Understand the Patterns. <em style={{ color: sageLight }}>Prepare Better Questions.</em>
         </h2>
         <p className="relative mx-auto mb-8" style={{ fontSize: "clamp(13px,1.8vw,17px)", lineHeight: 1.75, color: "rgba(255,255,255,0.65)", maxWidth: 520 }}>
-          Every system in your body is pushing toward recovery — it just needs the environment to make it possible. This protocol clears the path.
+          An educational reference you can read at your own pace and bring to your next appointment with a healthcare provider.
         </p>
-        <a href="https://saedgurey.gumroad.com/l/jcopw" className="bf inline-block font-bold tracking-widest uppercase no-underline rounded-[2px] transition-colors duration-200 relative mb-4"
-          style={{ background: "white", color: charcoal, padding: "clamp(12px,2.5vw,20px) clamp(22px,5vw,52px)", fontSize: "clamp(11px,1.8vw,15px)" }}>Get Instant Access — $34 →</a>
-        <p className="relative" style={{ fontSize: "clamp(10px,1.5vw,13px)", color: "rgba(255,255,255,0.4)" }}>PDF download · 30-day guarantee · No subscriptions</p>
+        <a href={CHECKOUT_URL} className="bf inline-block font-bold tracking-widest uppercase no-underline rounded-[2px] transition-colors duration-200 relative mb-4"
+          style={{ background: "white", color: charcoal, padding: "clamp(12px,2.5vw,20px) clamp(22px,5vw,52px)", fontSize: "clamp(11px,1.8vw,15px)" }}>Get the PDF — {GUIDE_PRICE} →</a>
+        <p className="relative" style={{ fontSize: "clamp(10px,1.5vw,13px)", color: "rgba(255,255,255,0.4)" }}>PDF download · 30-day refund policy · No subscriptions</p>
       </section>
 
       {/* FOOTER */}
       <footer className="flex flex-col sm:flex-row items-center justify-between gap-4 px-5 sm:px-8 lg:px-20 py-6" style={{ background: "#1A1A1A" }}>
-        <div className="pf text-center sm:text-left" style={{ color: "rgba(255,255,255,0.4)", fontSize: 13, letterSpacing: "0.08em" }}>SIBO Healing Protocol</div>
+        <div className="pf text-center sm:text-left" style={{ color: "rgba(255,255,255,0.4)", fontSize: 13, letterSpacing: "0.08em" }}>{GUIDE_TITLE}</div>
         <div className="flex flex-wrap justify-center gap-4 sm:gap-7">
-          <a href="/refund-policy" className="nl no-underline transition-colors duration-200" style={{ color: "rgba(255,255,255,0.3)", fontSize: 12 }}>Refund Policy</a>
-          <a href="mailto:biomeai01@gmail.com" className="nl no-underline transition-colors duration-200" style={{ color: "rgba(255,255,255,0.3)", fontSize: 12 }}>Contact: biomeai01@gmail.com</a>
+          <Link href="/privacy-policy" className="nl no-underline transition-colors duration-200" style={{ color: "rgba(255,255,255,0.3)", fontSize: 12 }}>Privacy Policy</Link>
+          <Link href="/terms" className="nl no-underline transition-colors duration-200" style={{ color: "rgba(255,255,255,0.3)", fontSize: 12 }}>Terms and Conditions</Link>
+          <Link href="/refund-policy" className="nl no-underline transition-colors duration-200" style={{ color: "rgba(255,255,255,0.3)", fontSize: 12 }}>Refund Policy</Link>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="nl no-underline transition-colors duration-200" style={{ color: "rgba(255,255,255,0.3)", fontSize: 12 }}>Contact: {CONTACT_EMAIL}</a>
         </div>
       </footer>
       <div className="text-center px-5 py-4" style={{ background: "#141414", fontSize: 11, color: "rgba(255,255,255,0.18)", lineHeight: 1.6 }}>
-        This e-book is for educational purposes only and does not constitute medical advice. Always consult with a qualified healthcare provider before making changes to your diet, supplement regimen, or health protocol. Individual results will vary.
+        This e-book is for educational purposes only and is not medical advice. Readers should consult a qualified healthcare provider before changing their diet or supplements. Individual results vary.
       </div>
     </div>
   );

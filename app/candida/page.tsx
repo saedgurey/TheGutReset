@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 
 export default function CandidaLandingPage() {
@@ -92,7 +93,7 @@ export default function CandidaLandingPage() {
       <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 sm:px-8 lg:px-10 py-3 sm:py-4"
         style={{ background: "rgba(253,250,246,0.93)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(201,123,42,0.2)" }}>
         <div className="flex items-center gap-6">
-          <a href="/" className="cg font-bold uppercase tracking-widest no-underline" style={{ fontSize: "clamp(10px,1.5vw,13px)", color: charcoal, opacity: 0.6 }}>Back to Home</a>
+          <Link href="/" className="cg font-bold uppercase tracking-widest no-underline" style={{ fontSize: "clamp(10px,1.5vw,13px)", color: charcoal, opacity: 0.6 }}>Back to Home</Link>
           <div className="cg font-bold uppercase tracking-widest hidden sm:block" style={{ fontSize: "clamp(11px,2vw,15px)", color: amber }}>Candida Recovery Protocol</div>
         </div>
         <div className="flex items-center gap-4">
