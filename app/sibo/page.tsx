@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import CheckoutLink from "../components/CheckoutLink";
 import {
-  CHECKOUT_URL,
   CONTACT_EMAIL,
   GUIDE_PAGE_COUNT,
   GUIDE_PRICE,
@@ -97,8 +97,8 @@ export default function SIBOLandingPage() {
           <div className="pf font-bold uppercase tracking-widest hidden sm:block" style={{ fontSize: "clamp(11px,2vw,15px)", color: sage }}>{GUIDE_TITLE}</div>
         </div>
         <div className="flex items-center gap-4">
-          <a href={CHECKOUT_URL} style={{ background: sage, fontSize: "clamp(10px,1.5vw,13px)", padding: "8px clamp(12px,3vw,22px)", color: "white", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", borderRadius: 2, textDecoration: "none", transition: "background .2s" }}
-            onMouseEnter={e => (e.target as HTMLAnchorElement).style.background = sageMid} onMouseLeave={e => (e.target as HTMLAnchorElement).style.background = sage}>Get the Guide →</a>
+          <CheckoutLink style={{ background: sage, fontSize: "clamp(10px,1.5vw,13px)", padding: "8px clamp(12px,3vw,22px)", color: "white", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", borderRadius: 2, textDecoration: "none", transition: "background .2s" }}
+            onMouseEnter={e => (e.target as HTMLAnchorElement).style.background = sageMid} onMouseLeave={e => (e.target as HTMLAnchorElement).style.background = sage}>Get the Guide →</CheckoutLink>
         </div>
       </nav>
 
@@ -119,8 +119,8 @@ export default function SIBOLandingPage() {
               A {GUIDE_PAGE_COUNT}-page educational PDF covering SIBO gas patterns, root-cause concepts, meal timing, food reintroduction concepts, and symptom tracking — written to help you prepare informed questions to discuss with a healthcare provider.
             </p>
             <div className="f4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 flex-wrap">
-              <a href={CHECKOUT_URL} className="bp w-full sm:w-auto text-center text-white font-semibold tracking-widest uppercase rounded-[2px] no-underline transition-all duration-200"
-                style={{ background: sage, border: `2px solid ${sage}`, fontSize: "clamp(11px,1.8vw,14px)", padding: "13px clamp(20px,4vw,36px)" }}>Get the PDF — {GUIDE_PRICE} →</a>
+              <CheckoutLink className="bp w-full sm:w-auto text-center text-white font-semibold tracking-widest uppercase rounded-[2px] no-underline transition-all duration-200"
+                style={{ background: sage, border: `2px solid ${sage}`, fontSize: "clamp(11px,1.8vw,14px)", padding: "13px clamp(20px,4vw,36px)" }}>Get the PDF — {GUIDE_PRICE} →</CheckoutLink>
               <span className="cursor-pointer font-medium" style={{ color: "#444", textDecoration: "underline", textUnderlineOffset: 4, fontSize: "clamp(12px,1.8vw,14px)" }}
                 onClick={() => document.querySelector("#inside-s")?.scrollIntoView({ behavior: "smooth" })}>See what&apos;s inside</span>
             </div>
@@ -254,8 +254,8 @@ export default function SIBOLandingPage() {
               </div>
             ))}
           </div>
-          <a href={CHECKOUT_URL} className="bb block w-full text-center text-white font-bold tracking-widest uppercase no-underline rounded-[2px] transition-colors duration-200 mb-4"
-            style={{ background: sage, padding: "clamp(12px,2.5vw,18px) 12px", fontSize: "clamp(11px,1.8vw,14px)" }}>Get the {GUIDE_PAGE_COUNT}-Page Guide — {GUIDE_PRICE} →</a>
+          <CheckoutLink className="bb block w-full text-center text-white font-bold tracking-widest uppercase no-underline rounded-[2px] transition-colors duration-200 mb-4"
+            style={{ background: sage, padding: "clamp(12px,2.5vw,18px) 12px", fontSize: "clamp(11px,1.8vw,14px)" }}>Get the {GUIDE_PAGE_COUNT}-Page Guide — {GUIDE_PRICE} →</CheckoutLink>
           <p className="text-center" style={{ fontSize: "clamp(10px,1.5vw,13px)", color: "#444" }}>🔒 &nbsp;30-Day Refund Policy · Secure Checkout</p>
         </div>
       </section>
@@ -284,8 +284,8 @@ export default function SIBOLandingPage() {
         <p className="relative mx-auto mb-8" style={{ fontSize: "clamp(13px,1.8vw,17px)", lineHeight: 1.75, color: "rgba(255,255,255,0.65)", maxWidth: 520 }}>
           An educational reference you can read at your own pace and bring to your next appointment with a healthcare provider.
         </p>
-        <a href={CHECKOUT_URL} className="bf inline-block font-bold tracking-widest uppercase no-underline rounded-[2px] transition-colors duration-200 relative mb-4"
-          style={{ background: "white", color: charcoal, padding: "clamp(12px,2.5vw,20px) clamp(22px,5vw,52px)", fontSize: "clamp(11px,1.8vw,15px)" }}>Get the PDF — {GUIDE_PRICE} →</a>
+        <CheckoutLink className="bf inline-block font-bold tracking-widest uppercase no-underline rounded-[2px] transition-colors duration-200 relative mb-4"
+          style={{ background: "white", color: charcoal, padding: "clamp(12px,2.5vw,20px) clamp(22px,5vw,52px)", fontSize: "clamp(11px,1.8vw,15px)" }}>Get the PDF — {GUIDE_PRICE} →</CheckoutLink>
         <p className="relative" style={{ fontSize: "clamp(10px,1.5vw,13px)", color: "rgba(255,255,255,0.4)" }}>PDF download · 30-day refund policy · No subscriptions</p>
       </section>
 
